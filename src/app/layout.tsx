@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { Inter } from 'next/font/google'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import AnnouncementModal from '@/components/AnnouncementModal'
 import QueryProvider from '@/providers/QueryProvider'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -158,6 +159,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <Footer />
         </QueryProvider>
+        <AnnouncementModal />
         <Analytics />
       </body>
     </html>

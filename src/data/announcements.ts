@@ -5,9 +5,36 @@ export type Announcement = {
   endDate: string
   link?: string
   linkLabel?: string
+  /** Also show as a site-wide modal until the visitor dismisses it. */
+  popup?: boolean
+}
+
+export const DEFAULT_LINK_LABEL = 'Více informací'
+
+// Prague calendar days, so the server (UTC) and visitors in any time zone agree on the dates.
+// en-CA formats as YYYY-MM-DD, which compares correctly as a string.
+const pragueDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Prague',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+
+/** Start and end dates are inclusive. */
+export const isAnnouncementActive = (announcement: Announcement, now: Date) => {
+  const today = pragueDate.format(now)
+  return announcement.startDate <= today && today <= announcement.endDate
 }
 
 export const announcements: Announcement[] = [
+  {
+    title: 'Od 23. 12. 2026 do 3. 1. 2027 neordinujeme',
+    message:
+      'Přejeme Vám příjemné prožití vánočních svátků a šťastný rok 2027.\n\nKardiologie Brandýs',
+    startDate: '2026-12-17',
+    endDate: '2027-01-03',
+    popup: true,
+  },
   {
     title: 'V pondělí 11.5. a úterý 12.5. neordinujeme',
     message:

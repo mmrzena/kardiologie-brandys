@@ -26,6 +26,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* A native modal <dialog> leaves the page behind it scrollable. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body::before {
   content: '';
   position: fixed;
