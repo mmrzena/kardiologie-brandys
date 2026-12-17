@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import InsuranceLogos from '@/components/InsuranceLogos'
 import ArrowUpRightIcon from '@/components/icons/ArrowUpRight'
-import { announcements } from '@/data/announcements'
+import { announcements, DEFAULT_LINK_LABEL, isAnnouncementActive } from '@/data/announcements'
 import { TOPIC } from '@/data/topics'
 import { DOTAZNIK_SPORTOVCE_HREF } from '@/data/dotaznik'
 
@@ -36,13 +36,9 @@ const services = [
 
 export default function Home() {
   const now = new Date()
-  const parseStartDate = (value: string) => new Date(`${value}T00:00:00`)
-  const parseEndDate = (value: string) => new Date(`${value}T23:59:59.999`)
-  const activeAnnouncements = announcements.filter((announcement) => {
-    const start = parseStartDate(announcement.startDate)
-    const end = parseEndDate(announcement.endDate)
-    return now >= start && now <= end
-  })
+  const activeAnnouncements = announcements.filter((announcement) =>
+    isAnnouncementActive(announcement, now),
+  )
   const [primaryAnnouncement, ...secondaryAnnouncements] = activeAnnouncements
 
   return (
@@ -56,26 +52,14 @@ export default function Home() {
           <div className="grid items-center gap-16 md:grid-cols-2">
             <div className="space-y-6 md:space-y-8">
               {primaryAnnouncement && (
-                <div
-                  aria-labelledby="homepage-announcements-heading"
-                  className="max-w-2xl overflow-hidden rounded-[24px] border border-white/25 bg-gradient-to-r from-white/[0.16] to-white/[0.1] p-4 shadow-xl shadow-brand-navy/20 backdrop-blur-md sm:rounded-[28px] sm:p-5"
-                >
-                  <div className="flex items-start gap-3 sm:gap-4">
-                    <div className="mt-0.5 min-h-14 w-1 self-stretch rounded-full bg-gradient-to-b from-brand-red via-brand-red to-brand-teal sm:min-h-16 sm:w-1.5" />
+                <div className="max-w-2xl overflow-hidden rounded-[24px] border border-white/25 bg-gradient-to-r from-white/[0.16] to-white/[0.1] p-4 shadow-xl shadow-brand-navy/20 backdrop-blur-md sm:rounded-[28px] sm:p-5">
+                  <div className="flex gap-3 sm:gap-4">
+                    <div className="w-1 rounded-full bg-gradient-to-b from-brand-red via-brand-red to-brand-teal sm:w-1.5" />
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span
-                          id="homepage-announcements-heading"
-                          className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-brand-navy shadow-md shadow-black/10 sm:text-[0.68rem] sm:tracking-[0.22em]"
-                        >
-                          <span className="h-2 w-2 rounded-full bg-brand-red animate-pulse" />
-                          Aktuálně
-                        </span>
-                      </div>
-                      <p className="mt-2.5 text-[0.98rem] font-semibold leading-snug text-white sm:text-base md:text-lg">
+                      <p className="text-[0.98rem] font-semibold leading-snug text-white sm:text-base md:text-lg">
                         {primaryAnnouncement.title}
                       </p>
-                      <p className="mt-2 text-sm leading-relaxed text-white/85 sm:text-[0.95rem]">
+                      <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-white/85 sm:text-[0.95rem]">
                         {primaryAnnouncement.message}
                       </p>
                       <div className="mt-3 flex flex-col items-start gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
@@ -84,7 +68,7 @@ export default function Home() {
                             href={primaryAnnouncement.link}
                             className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-navy shadow-md shadow-black/10 transition hover:bg-white/90 sm:w-auto"
                           >
-                            {primaryAnnouncement.linkLabel ?? 'Více informací'}
+                            {primaryAnnouncement.linkLabel ?? DEFAULT_LINK_LABEL}
                             <ArrowUpRightIcon />
                           </Link>
                         ) : null}
